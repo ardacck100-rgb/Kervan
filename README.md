@@ -41,4 +41,4 @@ Gerekenler: Node.js 22.12 veya üstü ve ücretsiz bir [Supabase](https://supaba
 - [ ] 3. Eşleşme
 - [ ] 4. Takas ve mesaj
 - [ ] 5. Puanlama ve şikâyet
-- [ ] 6. Uygulama olarak kurulum (PWA) ve verileri JSON olarak indirme
+- [ ] 6. Windows için .exe kurulum dosyası, telefon için PWA ve verileri JSON olarak indirme
