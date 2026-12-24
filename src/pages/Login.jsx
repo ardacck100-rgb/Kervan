@@ -3,7 +3,7 @@ import { Navigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { Button, Field, Loading, NarrowPage, Notice, TextButton } from '../components/ui.jsx'
 import { errorText } from '../lib/errors.js'
-import { linkErrorCode, supabase } from '../lib/supabase.js'
+import { linkErrorCode, siteUrl, supabase } from '../lib/supabase.js'
 
 const modes = {
   signin: {
@@ -55,7 +55,7 @@ export default function Login() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: window.location.origin },
+        options: { emailRedirectTo: siteUrl },
       })
       if (error) setError(errorText(error))
       else if (!data.session) {
@@ -66,7 +66,7 @@ export default function Login() {
       }
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/yeni-parola`,
+        redirectTo: `${siteUrl}yeni-parola`,
       })
       if (error) setError(errorText(error))
       else setInfo('Bu adresle bir hesap varsa yenileme bağlantısı gönderildi.')

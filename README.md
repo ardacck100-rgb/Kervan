@@ -27,12 +27,18 @@ Gerekenler: Node.js 22.12 veya üstü ve ücretsiz bir [Supabase](https://supaba
 
    Tarayıcıda http://localhost:5173 adresini açın.
 
-## Yayına almadan önce
+## GitHub Pages'te yayınlama
+
+`main` dalına her gönderimde `.github/workflows/pages.yml` siteyi derleyip yayınlar. İlk seferden önce depoda şunları ayarlayın:
+
+1. *Settings > Pages > Source*: **GitHub Actions**. Depo gizliyse Pages ücretli bir GitHub planı ister; ücretsiz planda depo herkese açık olmalıdır.
+2. *Settings > Secrets and variables > Actions > Variables*: `VITE_SUPABASE_URL` ve `VITE_SUPABASE_PUBLISHABLE_KEY`. Bu iki değer zaten tarayıcıya gider, gizli değildir; veriyi Row Level Security korur.
+3. Supabase'de *Authentication > URL Configuration*: *Site URL* `https://KULLANICI.github.io/Kervan/`, *Redirect URLs* listesine `https://KULLANICI.github.io/Kervan/**` ekleyin. Yerel adres listede kalabilir.
+
+Herkese açmadan önce:
 
 - *Confirm email* seçeneğini yeniden açın.
-- Supabase'in hazır e-posta servisi yalnızca deneme içindir ve çok az e-posta gönderir. Doğrulama ve parola yenileme e-postaları için kendi SMTP ayarınızı girin.
-- *Site URL* ve *Redirect URLs* değerlerine sitenin gerçek adresini ekleyin.
-- `npm run build` çıktısı `dist` klasörüne yazılır. Barındırma servisinde tüm adresleri `index.html` dosyasına yönlendirin.
+- Supabase'in hazır e-posta servisi yalnızca deneme içindir ve çok az e-posta gönderir. Kendi SMTP ayarınızı girin.
 
 ## Yol haritası
 

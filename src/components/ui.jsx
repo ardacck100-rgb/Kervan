@@ -69,7 +69,7 @@ export function Loading() {
 export function Wordmark() {
   return (
     <span className="inline-flex items-center gap-2 text-lg font-bold">
-      <img src="/favicon.svg" alt="" className="size-7" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
       Kervan
     </span>
   )
