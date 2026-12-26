@@ -43,7 +43,7 @@ Herkese açmadan önce:
 ## Yol haritası
 
 - [x] 1. İskelet ve giriş
-- [ ] 2. İlanlar
+- [x] 2. İlanlar
 - [ ] 3. Eşleşme
 - [ ] 4. Takas ve mesaj
 - [ ] 5. Puanlama ve şikâyet

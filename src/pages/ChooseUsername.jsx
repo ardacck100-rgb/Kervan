@@ -4,6 +4,11 @@ import { Button, Field, NarrowPage, Notice, TextButton } from '../components/ui.
 import { errorText } from '../lib/errors.js'
 import { supabase } from '../lib/supabase.js'
 
+const usernameErrors = {
+  23505: 'Bu kullanıcı adı alınmış. Başka bir ad dene.',
+  23514: 'Kullanıcı adı 3-20 karakter olmalı; yalnızca İngilizce harf, rakam ve _ içerebilir.',
+}
+
 export default function ChooseUsername() {
   const { setProfile } = useAuth()
   const [username, setUsername] = useState('')
@@ -20,7 +25,7 @@ export default function ChooseUsername() {
       .select()
       .single()
     if (error) {
-      setError(errorText(error))
+      setError(usernameErrors[error.code] ?? errorText(error))
       setBusy(false)
     } else {
       setProfile(data)

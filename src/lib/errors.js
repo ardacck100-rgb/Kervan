@@ -12,13 +12,14 @@ const messages = {
   over_request_rate_limit: 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',
   signup_disabled: 'Yeni kayıtlar şu anda kapalı.',
   otp_expired: 'Bağlantının süresi dolmuş veya daha önce kullanılmış. Yeni bir bağlantı iste.',
-  23505: 'Bu kullanıcı adı alınmış. Başka bir ad dene.',
-  23514: 'Kullanıcı adı 3-20 karakter olmalı; yalnızca İngilizce harf, rakam ve _ içerebilir.',
   '42P01': 'Veritabanı tabloları bulunamadı. README’deki SQL kurulum adımını uygula.',
+  PGRST202: 'Veritabanı güncel değil. README’deki SQL kurulum adımını uygula.',
   PGRST205: 'Veritabanı tabloları bulunamadı. README’deki SQL kurulum adımını uygula.',
 }
 
 export function errorText(error) {
+  // Veritabanı kurallarının kullanıcıya dönük Türkçe açıklaması
+  if (error?.code === 'KV001') return error.message
   if (messages[error?.code]) return messages[error.code]
   if (error?.name === 'AuthRetryableFetchError' || /fetch|network/i.test(error?.message ?? '')) {
     return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.'

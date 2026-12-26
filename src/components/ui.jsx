@@ -1,19 +1,33 @@
 import { useId } from 'react'
+import { Link } from 'react-router'
+
+const buttonStyles = {
+  primary: 'bg-accent text-bg hover:bg-accent-hover',
+  secondary: 'border border-control hover:bg-field',
+}
+
+export const inputClass =
+  'min-h-11 w-full rounded-md border border-control bg-field px-3 text-base disabled:border-line disabled:text-mute'
 
 export function Button({ variant = 'primary', busy = false, className = '', children, ...props }) {
-  const styles = {
-    primary: 'bg-accent text-bg hover:bg-accent-hover',
-    secondary: 'border border-control hover:bg-field',
-  }
   return (
     <button
       type="button"
       disabled={busy}
-      className={`min-h-11 cursor-pointer rounded-md px-4 font-semibold disabled:cursor-default disabled:opacity-60 ${styles[variant]} ${className}`}
+      className={`min-h-11 cursor-pointer rounded-md px-4 font-semibold disabled:cursor-default disabled:opacity-60 ${buttonStyles[variant]} ${className}`}
       {...props}
     >
       {children}
     </button>
+  )
+}
+
+export function ButtonLink({ className = '', ...props }) {
+  return (
+    <Link
+      className={`inline-flex min-h-11 items-center rounded-md px-4 font-semibold ${buttonStyles.primary} ${className}`}
+      {...props}
+    />
   )
 }
 
@@ -37,7 +51,7 @@ export function Field({ label, hint, ...props }) {
       <input
         id={id}
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className="min-h-11 w-full rounded-md border border-control bg-field px-3 text-base"
+        className={inputClass}
         {...props}
       />
       {hint && (

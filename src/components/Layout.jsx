@@ -3,7 +3,8 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import { Wordmark } from './ui.jsx'
 
 const links = [
-  { to: '/', label: 'Ana sayfa' },
+  { to: '/', label: 'İlanlar' },
+  { to: '/ilanlarim', label: 'İlanlarım' },
   { to: '/profil', label: 'Profil' },
 ]
 

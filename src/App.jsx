@@ -4,8 +4,10 @@ import Layout from './components/Layout.jsx'
 import { Button, Loading, NarrowPage, Notice } from './components/ui.jsx'
 import { errorText } from './lib/errors.js'
 import ChooseUsername from './pages/ChooseUsername.jsx'
-import Home from './pages/Home.jsx'
+import Listings from './pages/Listings.jsx'
 import Login from './pages/Login.jsx'
+import MyListings from './pages/MyListings.jsx'
+import NewListing from './pages/NewListing.jsx'
 import NewPassword from './pages/NewPassword.jsx'
 import Profile from './pages/Profile.jsx'
 
@@ -37,7 +39,9 @@ export default function App() {
       <Route path="/yeni-parola" element={<NewPassword />} />
       <Route element={<RequireProfile />}>
         <Route element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route index element={<Listings />} />
+          <Route path="ilan-ac" element={<NewListing />} />
+          <Route path="ilanlarim" element={<MyListings />} />
           <Route path="profil" element={<Profile />} />
         </Route>
       </Route>
